@@ -1,0 +1,59 @@
+---
+// One project: a raised graph-paper panel with its drawing, then the name,
+// one line and the parts. `featured` is the big one at the top of the page.
+// Drafts render without a link until their write-up is published.
+import type { CollectionEntry } from 'astro:content';
+import { drawings } from './drawings';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  number: number;
+  featured?: boolean;
+}
+
+const { project, number, featured = false } = Astro.props;
+const { title, summary, parts, drawing, draft } = project.data;
+const Drawing = drawings[drawing];
+const Tag = draft ? 'div' : 'a';
+const no = String(number).padStart(2, '0');
+---
+<Tag class:list={['card', { featured, live: !draft }]} href={draft ? undefined : `/projects/${project.id}/`}>
+  <div class="raise">
+    <div class="panel">
+      <span class="no">{no}</span>
+      <Drawing />
+    </div>
+  </div>
+  <div class="text">
+    <h2>{title}</h2>
+    {summary && <p class="summary">{summary}</p>}
+    {parts && <p class="meta">{parts}</p>}
+  </div>
+</Tag>
+
+<style>
+  .card { display: block; color: inherit; text-decoration: none; }
+  .no { position: absolute; top: 12px; left: 12px; padding: 2px 8px; border: 1.4px solid var(--ink); border-radius: 20px; background: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; }
+
+  h2 { margin: 16px 0 0; font-family: var(--font-head); font-weight: 700; font-size: 21px; line-height: 1.1; }
+  .summary { margin: 5px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--body-muted); }
+
+  /* Measurements only on the featured drawing; they're clutter at card size. */
+  .card:not(.featured) :global(.dm), .card:not(.featured) :global(.lo) { display: none; }
+
+  .featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: end; }
+  .featured .raise { --lift: 8px; }
+  .featured :global(.drawing) { height: 80%; }
+  .featured .text { padding-bottom: 8px; }
+  .featured h2 { margin: 0; font-size: 40px; }
+  .featured .summary { margin-top: 8px; font-size: 17px; }
+  .featured .meta { margin-top: 16px; }
+
+  .live:hover .panel { transform: translate(2px, 2px); background-color: var(--panel-hover); }
+  .live:hover :global(.drawing .ln) { fill: var(--panel-hover); }
+
+  @media (max-width: 800px) {
+    .featured { grid-template-columns: 1fr; gap: 20px; }
+    .featured h2 { font-size: 32px; }
+  }
+</style>
