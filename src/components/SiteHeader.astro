@@ -1,0 +1,30 @@
+---
+// Snail mark + name, and the two links out.
+---
+<header class="wrap site-header">
+  <a class="home" href="/">
+    <svg viewBox="50 150 360 270" width="54" height="40" aria-hidden="true">
+      <g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+        <path d="M128 372 L284 362 Q318 352 326 312 Q332 286 350 284 Q372 286 370 318 Q366 360 342 386 Q318 404 276 406 L96 409 C80 409 68 407 64 403 C62 400 64 397 70 395 C88 386 106 376 128 372 Z" fill="var(--paper)" />
+        <path d="M343 288 Q342 250 340 212 M358 289 Q372 252 392 222" />
+        <circle cx="206" cy="270" r="96" fill="var(--paper)" />
+        <path d="M206 270 a10 10 0 0 1 20 0 a22 22 0 0 1 -44 0 a34 34 0 0 1 68 0 a48 48 0 0 1 -96 0 a62 62 0 0 1 124 0" stroke-width="10" />
+      </g>
+      <g stroke="var(--red)" stroke-width="10" fill="none" transform="rotate(10.7 366.5 213)">
+        <rect x="322" y="198" width="34" height="28" rx="9" />
+        <rect x="377" y="198" width="34" height="28" rx="9" />
+      </g>
+    </svg>
+    <span>Matilda Snail</span>
+  </a>
+  <nav aria-label="Elsewhere">
+    <a class="key" href="https://github.com/JulySnail">GitHub</a>
+    <a class="key" href="https://www.linkedin.com/in/matilda-snail-422823287">LinkedIn</a>
+  </nav>
+</header>
+
+<style>
+  .site-header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-block: 28px; }
+  .home { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--font-head); font-weight: 700; font-size: 22px; }
+  nav { display: flex; gap: 12px; }
+</style>

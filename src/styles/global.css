@@ -1,83 +1,99 @@
 :root {
-  --slate: #3e4144;
-  --orange: #de4500;
-  --orange-text: #a33300; /* orange dark enough for small text on cream */
-  --mustard: #d1bd19;
-  --cream: #ebd999;
-  --line: rgba(62, 65, 68, 0.16);
-  --line-fine: rgba(62, 65, 68, 0.07);
+  /* Engineering pad: white paper, green grid, graphite, red pencil */
+  --paper: #fbfbf8;
+  --panel: #eef4ee;
+  --panel-hover: #e4eee6;
+  --ink: #262826;
+  --red: #e0322b;
+  --muted: #6f756f;
+  --body-muted: #555a55;
+  --grid: rgba(60, 140, 90, 0.22);
+  --grid-fine: rgba(60, 140, 90, 0.1);
+  --rule: 1.6px; /* matches the line weight of the drawings */
   --font-head: 'Zilla Slab', serif;
-  --font-latin: 'Jost', sans-serif; /* italic Latin name */
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-body: 'Inter', system-ui, sans-serif;
-  --wrap: 1080px; /* content width */
-  --gutter: clamp(24px, 7vw, 120px); /* side margin */
+  --wrap: 1136px; /* content width */
+  --gutter: clamp(20px, 6vw, 72px); /* side margin */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
 body {
   margin: 0;
-  background: var(--slate);
-  color: var(--slate);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; }
-a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
-/* Side margins grow with the window so content never runs close to the edges. */
 .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
 
-.mono {
+.meta {
+  margin: 10px 0 0;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
-/* Graph paper. .paper is a sheet that scrolls (project pages);
-   .paper-fixed stays put behind the homepage while content scrolls over it. */
-.paper-fixed {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-}
-.paper { position: relative; z-index: 1; box-shadow: 0 22px 40px -14px rgba(0, 0, 0, 0.55); }
-.paper, .paper-fixed, .paper-bg {
-  background-color: var(--cream);
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px),
-    linear-gradient(var(--line-fine) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-fine) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-}
-
-.heading {
-  font-family: var(--font-head);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 0.95;
-  margin: 0;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 18px;
-  font-family: var(--font-mono);
-  font-weight: 600;
+/* Outlined key with a hard ink shadow; presses into its shadow on hover. */
+.key {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
   font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 500;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--slate); }
-.btn-orange { background: var(--orange); color: #fff; }
-.btn-slate { background: var(--slate); color: var(--cream); }
+.key:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* Graph-paper panel with a hatched offset shadow, like a raised sheet.
+   Markup: <div class="raise"><div class="panel">…</div></div> */
+.raise { position: relative; }
+.raise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--lift, 5px), var(--lift, 5px));
+  border: var(--rule) solid var(--ink);
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 5px);
+}
+.panel {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--rule) solid var(--ink);
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Line drawings */
+.drawing { display: block; height: 76%; width: auto; max-width: 86%; overflow: visible; }
+.drawing .ln { fill: var(--panel); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; transition: fill 0.15s ease; }
+.drawing .fl { fill: var(--ink); }
+.drawing .dm { fill: none; stroke: var(--red); stroke-width: 1; }
+.drawing .lo { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; fill: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  .key, .panel { transition: none; }
+}
